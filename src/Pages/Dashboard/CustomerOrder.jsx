@@ -6,7 +6,7 @@ import Swal from "sweetalert2";
 const CustomerOrder = () => {
   const axiosSecure = useAxiosSecure();
 
-  // ✅ get orders
+  //  get orders
   const {
     data: orders = [],
     isLoading,
@@ -19,7 +19,7 @@ const CustomerOrder = () => {
     },
   });
 
-  // ✅ delete order
+  // delete order
   const deleteMutation = useMutation({
     mutationFn: async (id) => {
       return axiosSecure.delete(`/orders/${id}`);

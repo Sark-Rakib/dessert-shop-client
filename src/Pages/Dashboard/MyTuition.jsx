@@ -93,12 +93,18 @@ const MyOrders = () => {
                 Ordered on : {new Date(order.createdAt).toLocaleDateString()}
               </p>
 
-              <button
-                onClick={() => handleDelete(order._id)}
-                className="mt-4 w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition"
-              >
-                Cancel Order
-              </button>
+              {order.status === "Confirmed" ? (
+                <h1 className="text-green-600 text-center font-semibold mt-2">
+                  Waiting For Your Delivary
+                </h1>
+              ) : (
+                <button
+                  onClick={() => handleDelete(order._id)}
+                  className="mt-4 w-full bg-red-500 text-white py-2 rounded-lg hover:bg-red-600 transition"
+                >
+                  Cancel Order
+                </button>
+              )}
             </div>
           ))}
         </div>

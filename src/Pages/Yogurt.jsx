@@ -1,10 +1,137 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router";
+import useAxiosSecure from "../Hooks/useAxios";
+import SkeletonLoader from "../Component/SkeletonLoader";
 
 const Yogurt = () => {
+  const [sweets, setSweets] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const axiosSecure = useAxiosSecure();
+
+  useEffect(() => {
+    const fetchSweetProducts = async () => {
+      try {
+        const res = await axiosSecure.get("/products?category=doi");
+
+        // backend theke array or object dui ta handle
+        const data = Array.isArray(res.data)
+          ? res.data
+          : res.data?.products || [];
+
+        // approved only (same as Products page)
+        const approved = data.filter((item) => item.status === "Approved");
+
+        setSweets(approved);
+      } catch (error) {
+        console.error("Sweet fetch error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchSweetProducts();
+  }, [axiosSecure]);
+
+  if (loading) {
+    return (
+      <p className="text-center py-20">
+        <SkeletonLoader></SkeletonLoader>
+      </p>
+    );
+  }
+
   return (
-    <div>
-      <h1>Yogurt pages</h1>
-    </div>
+    <section className="bg-pink-50 py-10 border-t border-amber-200">
+      <div className="max-w-7xl mx-auto px-2 md:px-6">
+        {/* Title */}
+        <div className="text-center mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-black">
+            All <span className="text-amber-600">Yogurt</span>
+          </h2>
+          <p className="text-gray-600 mt-2">
+            Traditional & delicious yogurt items
+          </p>
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-7">
+          {sweets.map((item) => (
+            <motion.div
+              key={item._id}
+              whileHover={{ y: -6 }}
+              className="bg-white rounded-2xl shadow-md hover:shadow-xl transition-all overflow-hidden flex flex-col h-full"
+            >
+              {/* Image */}
+              <div className="relative h-40 md:h-48">
+                <img
+                  src={
+                    item.image?.url ||
+                    item.image ||
+                    "https://i.ibb.co/4p0jH0Z/default-avatar.jpg"
+                  }
+                  alt={item.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+
+                <span className="absolute top-3 right-3 bg-amber-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                  {item.ability}
+                </span>
+              </div>
+
+              {/* Content */}
+              <div className="p-2 flex flex-col flex-1">
+                <div className="flex-1">
+                  <h3 className="font-semibold text-gray-800 text-sm md:text-base line-clamp-2">
+                    {item.name}
+                  </h3>
+
+                  <div className="flex justify-between text-sm mt-1">
+                    <span className="text-black">Category :</span>
+                    <span className="text-black">{item.category}</span>
+                  </div>
+
+                  {/* Price */}
+                  <div className="flex items-center justify-between gap-4 mt-1">
+                    {item.discountPrice ? (
+                      <>
+                        <span className="text-black text-sm">
+                          Price : ৳{item.discountPrice}
+                        </span>
+                        <span className="text-red-400 line-through text-sm">
+                          ৳{item.price}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-black text-sm">
+                        Price : ৳{item.price}
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-sm text-black line-clamp-2">
+                    {item.description || "Premium quality sweet product"}
+                  </p>
+                </div>
+
+                {/* Button */}
+                <Link to={`/tuition-details/${item._id}`} className="mt-4">
+                  <button className="w-full py-2 rounded-lg bg-amber-600 text-white font-semibold hover:bg-amber-700 transition-all">
+                    View Details
+                  </button>
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        {sweets.length === 0 && (
+          <p className="text-center text-gray-500 mt-10">
+            No sweet items found 😢
+          </p>
+        )}
+      </div>
+    </section>
   );
 };
 

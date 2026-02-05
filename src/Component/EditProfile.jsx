@@ -42,7 +42,7 @@ const EditProfile = () => {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="input input-bordered w-full"
+            className="input input-bordered w-full border-amber-400 outline-none"
             required
           />
         </div>
@@ -56,7 +56,7 @@ const EditProfile = () => {
             type="text"
             value={photo}
             onChange={(e) => setPhoto(e.target.value)}
-            className="input input-bordered w-full"
+            className="input input-bordered w-full border-amber-400 outline-none"
             placeholder="https://image-url.com"
           />
         </div>
@@ -66,14 +66,14 @@ const EditProfile = () => {
           <img
             src={photo || "/avatar.png"}
             alt="Preview"
-            className="w-24 h-24 rounded-full ring ring-primary ring-offset-2"
+            className="w-24 h-24 rounded-full ring ring-amber-400 ring-offset-2"
           />
         </div>
 
         {/* Button */}
         <button
           type="submit"
-          className="btn btn-primary w-full"
+          className="btn bg-amber-400 w-full"
           disabled={loading}
         >
           {loading ? "Updating..." : "Update Profile"}

@@ -5,7 +5,7 @@ import useAxiosSecure from "../Hooks/useAxios";
 import SkeletonLoader from "../Component/SkeletonLoader";
 import ProductCard from "../Component/ProductCard";
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 16;
 
 const Tuitions = () => {
   const axiosSecure = useAxiosSecure();
@@ -26,7 +26,7 @@ const Tuitions = () => {
           page: currentPage,
           limit: ITEMS_PER_PAGE,
           status: "Approved",
-          subject: searchCategory || undefined,
+          category: searchCategory || undefined,
           sort: sortBy,
         },
       });
@@ -49,7 +49,7 @@ const Tuitions = () => {
   };
 
   return (
-    <div className="w-11/12 mx-auto px-4 py-10 min-h-screen">
+    <div className="w-11/12 mx-auto px-1 py-10 min-h-screen">
       <h1 className="text-4xl md:text-5xl font-bold text-center mb-8">
         Available <span className="text-amber-600">Products</span>
       </h1>
@@ -59,7 +59,7 @@ const Tuitions = () => {
         <input
           type="text"
           placeholder="Search by Category (Doi, Sweet, Rasmalai...)"
-          className="input input-bordered flex-1"
+          className="input input-bordered border-amber-200 outline-none flex-1 p-3"
           value={searchCategory}
           onChange={(e) => {
             setSearchCategory(e.target.value);
@@ -68,7 +68,7 @@ const Tuitions = () => {
         />
 
         <select
-          className="select select-bordered w-full sm:w-48"
+          className="select select-bordered border-amber-200 outline-none w-full sm:w-48"
           value={sortBy}
           onChange={(e) => {
             setSortBy(e.target.value);

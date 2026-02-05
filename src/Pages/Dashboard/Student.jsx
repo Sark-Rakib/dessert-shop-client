@@ -112,15 +112,19 @@ const Student = () => {
     });
   };
 
+  const handleEdit = (id) => {
+    navigate(`/dashboard/tuition/${id}/edit`);
+  };
+
   if (isLoading) return <Loading />;
 
   return (
     <div className="p-8 text-gray-400">
       <h1 className="text-3xl font-bold mb-6">
-        All Tuitions ({tuitions.length})
+        All Products ({tuitions.length})
       </h1>
       {tuitions.length === 0 ? (
-        <p className="text-center text-gray-500">No tuitions found</p>
+        <p className="text-center text-gray-500">No products found</p>
       ) : (
         <div className="overflow-x-auto bg-white rounded-lg shadow">
           <table className="table table-zebra w-full">
@@ -167,6 +171,13 @@ const Student = () => {
                       className="btn btn-xs btn-info"
                     >
                       View
+                    </button>
+
+                    <button
+                      onClick={() => handleEdit(t._id)}
+                      className="btn btn-xs btn-info"
+                    >
+                      Edit
                     </button>
 
                     <button

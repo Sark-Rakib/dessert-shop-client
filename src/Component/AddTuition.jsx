@@ -9,6 +9,8 @@ const tuitionSchema = {
   name: { required: "Name is required" },
   category: { required: "Please select your product category" },
   price: { required: "Price is required" },
+  ability: { required: "Ability is required" },
+  weight: { required: "Weight is required" },
   image: { required: "Image is required" },
   description: { required: "Description are required" },
 };
@@ -56,18 +58,20 @@ const AddTuitionForm = () => {
     try {
       // 1️⃣ Upload image to Cloudinary
       const formData = new FormData();
-      formData.append("file", data.image[0]); // image field
-      formData.append("upload_preset", "YOUR_CLOUDINARY_UPLOAD_PRESET"); // Cloudinary preset
+      formData.append("image", data.image[0]); // file from input
 
       const uploadRes = await fetch(
-        "https://api.cloudinary.com/v1_1/YOUR_CLOUD_NAME/image/upload",
+        `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGE_HOST_KEY}`,
         {
           method: "POST",
           body: formData,
         },
       );
+      console.log("Image upload response:", uploadRes);
+      console.log(import.meta.env.VITE_IMAGE_HOST_KEY);
+
       const uploadData = await uploadRes.json();
-      const imageUrl = uploadData.secure_url;
+      const imageUrl = uploadData.data.url; // ✅ final URL
 
       // 2️⃣ Prepare product data
       const tuitionData = {
@@ -76,6 +80,8 @@ const AddTuitionForm = () => {
         price: Number(data.price),
         discountPrice: Number(data.discountPrice),
         description: data.description,
+        ability: data.ability,
+        weight: data.weight,
         image: imageUrl, // save URL
         status: "Pending", // Admin will approve
         postedAt: new Date().toISOString(),
@@ -115,7 +121,7 @@ const AddTuitionForm = () => {
 
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="bg-white rounded-3xl text-black shadow-xl p-8 border border-amber-100 space-y-7"
+        className="bg-pink-50 rounded-3xl text-black shadow-xl p-8 border border-amber-100 space-y-7"
       >
         {/* student Name & Photo (Auto-filled) */}
         <div className="flex flex-col items-center gap-4 md:gap-6 md:flex-row bg-amber-50 p-6 md:p-8 rounded-2xl shadow-lg">
@@ -209,6 +215,48 @@ const AddTuitionForm = () => {
             {errors.location && (
               <p className="text-red-500 text-sm mt-1">
                 {errors.location.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* products ability */}
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-lg font-semibold text-gray-700 mb-2">
+              Product Ability <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. Sale or sold out"
+              {...register("ability", tuitionSchema.ability)}
+              className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100 transition-all outline-none"
+            />
+            {errors.ability && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.ability.message}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* products weight */}
+
+        <div className="grid md:grid-cols-2 gap-6">
+          <div>
+            <label className="block text-lg font-semibold text-gray-700 mb-2">
+              Product Weight <span className="text-red-500">*</span>
+            </label>
+            <input
+              type="text"
+              placeholder="e.g. 500g or 1kg"
+              {...register("weight", tuitionSchema.weight)}
+              className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100 transition-all outline-none"
+            />
+            {errors.weight && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.weight.message}
               </p>
             )}
           </div>

@@ -1,10 +1,8 @@
 import React from "react";
 import { Link, Outlet, useNavigate } from "react-router";
 import { CiLogout } from "react-icons/ci";
-import { FaChalkboardTeacher, FaPlusSquare } from "react-icons/fa";
+import { FaPlusSquare, FaShoppingBag } from "react-icons/fa";
 import { MdAdminPanelSettings } from "react-icons/md";
-import { PiStudent } from "react-icons/pi";
-import { MdPayment } from "react-icons/md";
 import { FaHome } from "react-icons/fa";
 import { FaShoppingCart } from "react-icons/fa";
 import useAuth from "../Hooks/useAuth";
@@ -26,6 +24,7 @@ const DashboardLayout = () => {
   };
   return (
     <div className="drawer lg:drawer-open">
+      <title>Harir Shad | Dashboard</title>
       <input id="my-drawer-4" type="checkbox" className="drawer-toggle" />
       <div className="drawer-content">
         {/* Navbar */}
@@ -86,7 +85,7 @@ const DashboardLayout = () => {
               <Link
                 to="/dashboard/my-tuition"
                 className="btn bg-amber-400 shadow-amber-200 flex items-center justify-start mb-1 is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                data-tip="My Tuition"
+                data-tip="My Order"
               >
                 <FaShoppingCart />
                 <span className="is-drawer-close:hidden">My Order</span>
@@ -107,6 +106,19 @@ const DashboardLayout = () => {
                     </span>
                   </Link>
                 </li>
+                {/* customer order */}
+                <li>
+                  <Link
+                    to="/dashboard/customer-orders"
+                    className="btn bg-amber-400 shadow-amber-200 flex items-center justify-start mb-1 is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Customer Orders"
+                  >
+                    <FaShoppingBag />
+                    <span className="is-drawer-close:hidden">
+                      Customer Orders
+                    </span>
+                  </Link>
+                </li>
                 {/* products */}
                 <li>
                   <Link
@@ -124,7 +136,7 @@ const DashboardLayout = () => {
                   <Link
                     to="/add-tuition"
                     className="btn bg-amber-400 shadow-amber-200 flex items-center justify-start mb-1 is-drawer-close:tooltip is-drawer-close:tooltip-right"
-                    data-tip="My Application"
+                    data-tip="Add Product"
                   >
                     <FaPlusSquare />
                     <span className="is-drawer-close:hidden">Add Product</span>

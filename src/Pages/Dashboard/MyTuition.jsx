@@ -23,12 +23,10 @@ const MyTuition = () => {
 
   return (
     <div className="p-6">
-      <h1 className="text-3xl font-bold mb-6 text-center">My Tuitions</h1>
+      <h1 className="text-3xl font-bold mb-6 text-center">My Orders</h1>
 
       {tuitions.length === 0 ? (
-        <p className="text-center text-gray-500">
-          You have no tuitions posted yet.
-        </p>
+        <p className="text-center text-gray-500">You have no orders yet.</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {tuitions.map((t) => (

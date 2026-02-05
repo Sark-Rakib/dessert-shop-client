@@ -1,6 +1,5 @@
 import { createBrowserRouter } from "react-router";
 import Home from "../Pages/Home";
-import Tutors from "../Pages/Tutors";
 import Tuition from "../Pages/Tuition";
 import About from "../Pages/About";
 import Contact from "../Pages/Contact";
@@ -8,21 +7,17 @@ import AuthLayout from "../AuthLayout/AuthLayout";
 import Login from "../Pages/Auth/Login";
 import Register from "../Pages/Auth/Register";
 import AddTuition from "../Component/AddTuition";
-import AddTutors from "../Component/AddTutors";
 import Root from "../Component/Root";
 import Error from "../Component/Error";
 import DashboardLayout from "../AuthLayout/DashboardLayout";
 import Admin from "../Pages/Dashboard/Admin";
 import Student from "../Pages/Dashboard/Student";
-import Tuitor from "../Pages/Dashboard/Tuitor";
-import PaymentHistory from "../Pages/Dashboard/PaymentHistory";
+// import PaymentHistory from "../Pages/Dashboard/PaymentHistory";
 import TuitionDetails from "../Component/TuitionDetails";
 import PrivateRoute from "./PrivateRoute";
-import TutorDetails from "../Component/TutorDetails";
 import MyProfile from "../Component/MyProfile";
 import EditProfile from "../Component/EditProfile";
 import EditTuition from "../Component/EditTuition";
-import EditTutor from "../Component/EditTutor";
 import MyTuition from "../Pages/Dashboard/MyTuition";
 import MyApplication from "../Pages/Dashboard/MyApplication";
 import TermService from "../Component/TermService";
@@ -34,6 +29,7 @@ import Khirsha from "../Pages/Khirsha";
 import Rasmalai from "../Pages/Rasmalai";
 import Yogurt from "../Pages/Yogurt";
 import Sweets from "../Pages/Sweets";
+import CustomerOrder from "../Pages/Dashboard/CustomerOrder";
 
 export const router = createBrowserRouter([
   {
@@ -47,10 +43,6 @@ export const router = createBrowserRouter([
       {
         path: "/tuition",
         element: <Tuition></Tuition>,
-      },
-      {
-        path: "/tutors",
-        element: <Tutors></Tutors>,
       },
       {
         path: "/about",
@@ -89,10 +81,6 @@ export const router = createBrowserRouter([
         Component: AddTuition,
       },
 
-      {
-        path: "/add-tutors",
-        Component: AddTutors,
-      },
       {
         path: "/terms-service",
         Component: TermService,
@@ -137,18 +125,7 @@ export const router = createBrowserRouter([
         path: "/dashboard/tuition/:id/edit",
         Component: EditTuition,
       },
-      {
-        path: "/dashboard/tuitor",
-        element: (
-          <PrivateRoute>
-            <Tuitor></Tuitor>
-          </PrivateRoute>
-        ),
-      },
-      {
-        path: "/dashboard/tutor/:id/edit",
-        Component: EditTutor,
-      },
+
       {
         path: "/dashboard/admin",
         element: (
@@ -157,13 +134,17 @@ export const router = createBrowserRouter([
           </PrivateRoute>
         ),
       },
-      {
-        path: "/dashboard/payment",
-        Component: PaymentHistory,
-      },
+      // {
+      //   path: "/dashboard/payment",
+      //   Component: PaymentHistory,
+      // },
       {
         path: "/dashboard/my-tuition",
         Component: MyTuition,
+      },
+      {
+        path: "/dashboard/customer-orders",
+        Component: CustomerOrder,
       },
       {
         path: "/dashboard/my-application",
@@ -183,10 +164,7 @@ export const router = createBrowserRouter([
     path: "/tuition-details/:id",
     element: <TuitionDetails></TuitionDetails>,
   },
-  {
-    path: "/tutor-details/:id",
-    element: <TutorDetails></TutorDetails>,
-  },
+
   {
     path: "*",
     Component: Error,

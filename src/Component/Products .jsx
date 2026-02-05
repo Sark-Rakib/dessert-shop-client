@@ -3,6 +3,7 @@ import { FaArrowRight } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
 import useAxiosSecure from "../Hooks/useAxios";
+import SkeletonLoader from "./SkeletonLoader";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -36,8 +37,8 @@ const Products = () => {
   }, [axiosSecure]);
 
   return (
-    <section className="py-20 bg-pink-50">
-      <div className="max-w-7xl mx-auto px-4 md:px-6">
+    <section className="bg-pink-50 py-15 border-b border-t border-amber-200 overflow-hidden flex flex-col">
+      <div className="max-w-7xl mx-auto px-2 md:px-6">
         {/* Title */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-black">
@@ -48,7 +49,9 @@ const Products = () => {
 
         {/* Loading */}
         {loading && (
-          <p className="text-center text-gray-500">Loading products...</p>
+          <p className="text-center text-gray-500">
+            <SkeletonLoader></SkeletonLoader>
+          </p>
         )}
 
         {/* Products Grid */}
@@ -63,8 +66,7 @@ const Products = () => {
               <div className="relative h-40 md:h-48">
                 <img
                   src={
-                    item.image?.url ||
-                    "https://i.ibb.co/4p0jH0Z/default-avatar.jpg"
+                    item.image || "https://i.ibb.co/4p0jH0Z/default-avatar.jpg"
                   }
                   alt={item.name}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
@@ -72,7 +74,7 @@ const Products = () => {
 
                 {/* Status */}
                 <span className="absolute top-3 right-3 bg-amber-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
-                  {item.status}
+                  {item.ability}
                 </span>
               </div>
 
@@ -84,20 +86,33 @@ const Products = () => {
                     {item.name}
                   </h3>
 
+                  {/* category */}
+
+                  <div className="flex justify-between text-sm">
+                    <h1 className="text-black">Category :</h1>
+                    <h2 className=" text-gray-800">{item.category}</h2>
+                  </div>
+
                   {/* Price */}
-                  <div className="flex justify-between items-center gap-2 mt-2">
-                    {item.discountPrice && (
-                      <span className="text-sm text-gray-400 line-through">
-                        ৳ {item.price}
+                  <div className="flex items-center justify-between gap-4 mt-1">
+                    {item.discountPrice ? (
+                      <>
+                        <span className="text-amber-600 text-sm">
+                          Price : ৳{item.discountPrice}
+                        </span>
+                        <span className="text-red-400 line-through text-sm">
+                          ৳{item.price}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="text-black text-sm">
+                        Price : ৳{item.price}
                       </span>
                     )}
-                    <span className="text-lg font-bold text-amber-600">
-                      ৳ {item.discountPrice || item.price}
-                    </span>
                   </div>
 
                   {/* Description */}
-                  <p className="text-sm text-gray-600 mt-2 line-clamp-2">
+                  <p className="text-sm text-gray-600 line-clamp-2">
                     {item.description || "Premium quality sweet product"}
                   </p>
                 </div>

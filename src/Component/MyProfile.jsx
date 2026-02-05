@@ -16,7 +16,7 @@ const MyProfile = () => {
           <div className="flex flex-col md:flex-row items-center gap-6">
             {/* Avatar */}
             <div className="avatar">
-              <div className="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-4">
+              <div className="w-32 rounded-full ring ring-amber-300 ring-offset-base-100 ring-offset-4">
                 <img src={user?.photoURL || "/avatar.png"} alt="User" />
               </div>
             </div>
@@ -28,7 +28,7 @@ const MyProfile = () => {
               </h2>
               <p className="text-gray-500">{user?.email || "No email found"}</p>
 
-              <span className="badge badge-primary badge-outline mt-2">
+              <span className="badge border border-green-500 badge-outline mt-2">
                 Active User
               </span>
             </div>
@@ -72,7 +72,7 @@ const MyProfile = () => {
           <div className="mt-8 text-right">
             <button
               onClick={() => navigate("/dashboard/edit-profile")}
-              className="btn btn-primary gap-2"
+              className="btn bg-amber-500 gap-2"
             >
               <FaUserEdit />
               Edit Profile

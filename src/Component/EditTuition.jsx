@@ -13,7 +13,7 @@ const EditTuition = () => {
 
   const { register, handleSubmit, reset } = useForm();
 
-  // fetch tuition data
+  // fetch tuition/project data
   const { data: tuition, isLoading } = useQuery({
     queryKey: ["tuition", id],
     queryFn: async () => {
@@ -22,16 +22,18 @@ const EditTuition = () => {
     },
   });
 
-  // set default values when tuition is fetched
+  // auto-fill form once tuition data is fetched
   useEffect(() => {
     if (tuition) {
       reset({
-        title: tuition.title,
-        studentName: tuition.studentName,
-        studentClass: tuition.studentClass,
-        subject: tuition.subject,
-        location: tuition.location,
-        salary: tuition.salary,
+        name: tuition.name || "",
+        category: tuition.category || "",
+        ability: tuition.ability || "",
+        price: tuition.price || "",
+        discountPrice: tuition.discountPrice || "",
+        weight: tuition.weight || "",
+        description: tuition.description || "",
+        image: tuition.image || "",
       });
     }
   }, [tuition, reset]);
@@ -39,98 +41,118 @@ const EditTuition = () => {
   const onSubmit = async (data) => {
     try {
       const res = await axiosSecure.put(`/tuitions/${id}`, data);
-      console.log(res.data);
       if (res.data.success) {
-        Swal.fire("Success!", "Tuition updated successfully.", "success");
-        navigate("/dashboard/my-tuition");
+        Swal.fire("Updated!", "Tuition updated successfully.", "success");
+        navigate(`/tuition-details/${id}`); // back to products page
       }
     } catch (err) {
-      console.log("Update error:", err.response?.data || err.message);
-      Swal.fire("Error!", "Something went wrong.", "error");
+      console.error(err);
+      Swal.fire("Error!", "Update failed.", "error");
     }
   };
 
   if (isLoading) return <Loading />;
 
   return (
-    <div className="flex justify-center mt-10">
-      <div className="w-full max-w-lg bg-white p-8 rounded-lg shadow-lg">
+    <div className="flex justify-center mt-5">
+      <div className="w-full max-w-lg bg-pink-50 p-8 rounded-lg shadow-lg">
         <h1 className="text-3xl font-bold mb-6 text-center text-gray-800">
-          Edit Tuition
+          Update Prod<span className="text-amber-500">uct Details</span>
         </h1>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div className="flex flex-col">
-            <label className="label font-medium text-gray-700 mb-1">
-              Title
-            </label>
+            <label className="label font-medium text-gray-700 mb-1">Name</label>
             <input
-              {...register("title")}
-              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Title"
+              {...register("name")}
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Name"
             />
           </div>
 
           <div className="flex flex-col">
             <label className="label font-medium text-gray-700 mb-1">
-              Student Name
+              Category
             </label>
             <input
-              {...register("studentName")}
-              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Student Name"
+              {...register("category")}
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Category"
             />
           </div>
 
           <div className="flex flex-col">
             <label className="label font-medium text-gray-700 mb-1">
-              Class
+              Ability
             </label>
             <input
-              {...register("studentClass")}
-              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Class"
+              {...register("ability")}
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Ability"
             />
           </div>
 
           <div className="flex flex-col">
             <label className="label font-medium text-gray-700 mb-1">
-              Subject
+              Price
             </label>
             <input
-              {...register("subject")}
-              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Subject"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <label className="label font-medium text-gray-700 mb-1">
-              Location
-            </label>
-            <input
-              {...register("location")}
-              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Location"
-            />
-          </div>
-
-          <div className="flex flex-col">
-            <label className="label font-medium text-gray-700 mb-1">
-              Salary
-            </label>
-            <input
-              {...register("salary")}
+              {...register("price")}
               type="number"
-              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
-              placeholder="Salary"
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Price"
+            />
+          </div>
+
+          <div className="flex flex-col">
+            <label className="label font-medium text-gray-700 mb-1">
+              Discount Price
+            </label>
+            <input
+              {...register("discountPrice")}
+              type="number"
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Discount Price"
+            />
+          </div>
+
+          <div className="flex flex-col">
+            <label className="label font-medium text-gray-700 mb-1">
+              Weight
+            </label>
+            <input
+              {...register("weight")}
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Weight"
+            />
+          </div>
+
+          <div className="flex flex-col">
+            <label className="label font-medium text-gray-700 mb-1">
+              Description
+            </label>
+            <textarea
+              {...register("description")}
+              className="textarea w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Description"
+            />
+          </div>
+
+          <div className="flex flex-col">
+            <label className="label font-medium text-gray-700 mb-1">
+              Image URL
+            </label>
+            <input
+              {...register("image")}
+              className="input w-full border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-400"
+              placeholder="Image URL"
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white font-semibold py-2 rounded-md hover:bg-blue-700 transition-all"
+            className="w-full bg-amber-500 text-white font-semibold py-2 rounded-md hover:bg-amber-600 transition-all"
           >
-            Update Tuition
+            Update Products Details
           </button>
         </form>
       </div>

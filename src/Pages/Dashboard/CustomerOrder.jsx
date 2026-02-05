@@ -64,18 +64,10 @@ const CustomerOrder = () => {
         <p className="text-center text-gray-500">No orders found</p>
       )}
 
-      <div className="grid gap-5">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {orders.map((order) => (
           <div key={order._id} className="relative">
-            <OrderCard order={order} />
-
-            {/*  DELETE BUTTON */}
-            <button
-              onClick={() => handleDelete(order._id)}
-              className="absolute top-5 right-5 bg-red-600 text-white px-3 py-1 rounded-md text-sm hover:bg-red-700 transition"
-            >
-              Delete
-            </button>
+            <OrderCard order={order} onDelete={handleDelete} />
           </div>
         ))}
       </div>

@@ -27,9 +27,9 @@ const Login = () => {
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 text-black">
       <h1 className="font-bold text-4xl">Welcome Back</h1>
-      <p>Login with e-Tuition-Bd</p>
+      <p>Login with HARIR SHAD</p>
       <form onSubmit={handleSubmit(handleLogin)}>
         <fieldset className="fieldset">
           <label className="label">Email</label>

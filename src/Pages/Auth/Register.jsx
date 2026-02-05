@@ -31,7 +31,7 @@ const Register = () => {
 
         // send the photo url
         const img_Api_Url = `https://api.imgbb.com/1/upload?key=${
-          import.meta.env.VITE_image_host_key
+          import.meta.env.VITE_IMAGE_HOST_KEY
         }`;
 
         axios.post(img_Api_Url, formData).then((res) => {
@@ -73,9 +73,9 @@ const Register = () => {
       });
   };
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 text-black">
       <h1 className="font-bold text-4xl">Create an Account</h1>
-      <p>Register with e-Tuition-BD</p>
+      <p>Register with HARIR SHAD</p>
       <form onSubmit={handleSubmit(handleRegister)}>
         <fieldset className="fieldset">
           {/* name */}

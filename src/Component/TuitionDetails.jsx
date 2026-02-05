@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import CustomerReview from "./CustomerReview";
 import Swal from "sweetalert2";
+import useAuth from "../Hooks/useAuth";
 
 const TuitionDetails = () => {
   const { id } = useParams();
@@ -14,6 +15,7 @@ const TuitionDetails = () => {
   const [tuition, setTuition] = useState(null);
   const [loading, setLoading] = useState(true);
   const [quantity, setQuantity] = useState(1);
+  const { user } = useAuth();
 
   // Order form modal state
   const [showOrderForm, setShowOrderForm] = useState(false);
@@ -21,7 +23,6 @@ const TuitionDetails = () => {
   // Form state
   const [formData, setFormData] = useState({
     name: "",
-    email: "",
     phone: "",
     district: "",
     street: "",
@@ -64,9 +65,11 @@ const TuitionDetails = () => {
       const orderData = {
         productId: tuition._id,
         productName: tuition.name,
+        productImage: tuition.image,
         quantity,
         totalPrice,
         weight: tuition.weight,
+        email: user?.email || formData.email,
         ...formData,
       };
       await axiosSecure.post("/orders", orderData);
@@ -233,14 +236,18 @@ const TuitionDetails = () => {
                 onChange={handleInputChange}
                 className="border p-2 rounded outline-none border-amber-200"
               />
-              <label>Your Email (Optional)</label>
+              <label>Your Email (auto-filled)</label>
               <input
                 type="email"
                 name="email"
-                placeholder="Email"
-                value={formData.email}
-                onChange={handleInputChange}
-                className="border p-2 rounded outline-none border-amber-200"
+                placeholder="Your Email"
+                required={!user} // logged-in না হলে required
+                value={user ? user.email : formData.email}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, email: e.target.value }))
+                }
+                className={`border p-2 rounded outline-none border-amber-200 ${user ? "bg-gray-200" : ""}`}
+                disabled={!!user} // logged-in হলে disabled
               />
               <label>Your Phone Number</label>
               <input

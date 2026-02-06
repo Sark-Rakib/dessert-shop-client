@@ -28,7 +28,6 @@ const CustomerReview = () => {
         reset();
       }
     } catch (error) {
-      console.error(error);
       toast.error("Something went wrong!");
     }
   };

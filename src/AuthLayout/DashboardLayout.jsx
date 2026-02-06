@@ -6,7 +6,7 @@ import { MdAdminPanelSettings } from "react-icons/md";
 import { FaHome } from "react-icons/fa";
 import { FaShoppingCart } from "react-icons/fa";
 import useAuth from "../Hooks/useAuth";
-import UseRole from "../Hooks/UseRole";
+import UseRole from "../Hooks/useRole";
 
 const DashboardLayout = () => {
   const { role } = UseRole();

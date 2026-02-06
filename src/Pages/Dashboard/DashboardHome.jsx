@@ -82,9 +82,20 @@ const DashboardHome = () => {
       </div>
 
       {/* Description Text */}
-      <div className="text-center text-gray-600 mt-6">
+      {/* <div className="text-center text-gray-600 mt-6">
         Welcome to your dashboard! Here you can see the total number of products
         available and how many active users are currently using the platform.
+      </div> */}
+
+      <div className="text-center text-gray-700 mt-12 px-6 max-w-4xl mx-auto bg-gray-50 p-8 rounded-2xl shadow-lg">
+        <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-amber-600">
+          Welcome to Your Dashboard!
+        </h2>
+        <p className="text-center md:text-xl text-gray-600 mt-6">
+          Welcome to your dashboard! Here you can see the total number of
+          products available and how many active users are currently using the
+          platform.
+        </p>
       </div>
     </div>
   );

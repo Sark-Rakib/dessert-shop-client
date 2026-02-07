@@ -1,6 +1,6 @@
 // src/pages/Dashboard/DashboardHome.jsx
 import React, { useEffect, useState } from "react";
-import { FaUsers, FaChalkboardTeacher } from "react-icons/fa";
+import { FaBirthdayCake, FaShoppingCart, FaUsers } from "react-icons/fa";
 import useAxiosSecure from "../../Hooks/useAxios";
 
 const DashboardHome = () => {
@@ -14,30 +14,17 @@ const DashboardHome = () => {
   });
 
   useEffect(() => {
-    const fetchStats = async () => {
+    const fetchAllStats = async () => {
       try {
-        const res = await axiosSecure.get("/dashboard/all-products");
+        const productsRes = await axiosSecure.get("/dashboard/all-products");
+        const usersRes = await axiosSecure.get("/dashboard/all-users");
+
         setStats({
-          totalProducts: res.data.totalProducts,
-          totalTutors: res.data.totalTutors,
+          totalProducts: productsRes.data.totalProducts,
         });
-      } catch (err) {
-        console.error("Error fetching dashboard stats:", err);
-      } finally {
-        setLoading(false);
-      }
-    };
 
-    fetchStats();
-  }, [axiosSecure]);
-
-  useEffect(() => {
-    const fetchStats = async () => {
-      try {
-        const res = await axiosSecure.get("/dashboard/all-users");
         setUser({
-          totalProducts: res.data.totalProducts,
-          activeUser: res.data.activeUser,
+          totalUsers: usersRes.data.totalUsers,
         });
       } catch (err) {
         console.error("Error fetching dashboard stats:", err);
@@ -46,7 +33,7 @@ const DashboardHome = () => {
       }
     };
 
-    fetchStats();
+    fetchAllStats();
   }, [axiosSecure]);
 
   if (loading)
@@ -62,21 +49,25 @@ const DashboardHome = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div className="stats shadow bg-base-100 rounded-xl">
           <div className="stat">
-            <div className="stat-figure text-primary">
-              <FaUsers className="text-3xl opacity-70" />
+            <div className="stat-figure text-amber-500">
+              <FaShoppingCart className="text-3xl opacity-70" />
             </div>
-            <div className="stat-title">Total Products</div>
-            <div className="stat-value text-primary">{stats.totalProducts}</div>
+            <div className="stat-title font-semibold text-xl">
+              Total Products
+            </div>
+            <div className="stat-value text-amber-200">
+              {stats.totalProducts}
+            </div>
           </div>
         </div>
 
         <div className="stats shadow bg-base-100 rounded-xl">
           <div className="stat">
-            <div className="stat-figure text-secondary">
-              <FaChalkboardTeacher className="text-3xl opacity-70" />
+            <div className="stat-figure text-green-200">
+              <FaUsers className="text-3xl opacity-70" />
             </div>
-            <div className="stat-title">Active Users</div>
-            <div className="stat-value text-secondary">{user.activeUser}</div>
+            <div className="stat-title text-xl font-semibold">Active Users</div>
+            <div className="stat-value text-green-500">{user.totalUsers}</div>
           </div>
         </div>
       </div>

@@ -30,6 +30,7 @@ import Rasmalai from "../Pages/Rasmalai";
 import Yogurt from "../Pages/Yogurt";
 import Sweets from "../Pages/Sweets";
 import CustomerOrder from "../Pages/Dashboard/CustomerOrder";
+import CustomerContact from "../Pages/Dashboard/CustomerContact";
 
 export const router = createBrowserRouter([
   {
@@ -145,6 +146,10 @@ export const router = createBrowserRouter([
       {
         path: "/dashboard/customer-orders",
         Component: CustomerOrder,
+      },
+      {
+        path: "/dashboard/customer-contact",
+        Component: CustomerContact,
       },
       {
         path: "/dashboard/my-application",

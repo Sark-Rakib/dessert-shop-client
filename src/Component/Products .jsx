@@ -38,7 +38,7 @@ const Products = () => {
 
   return (
     <section className="bg-pink-50 py-15 border-b border-t border-amber-200 overflow-hidden flex flex-col">
-      <div className="max-w-7xl mx-auto px-2 md:px-6">
+      <div className="w-11/12 mx-auto px-2 md:px-6">
         {/* Title */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-black">

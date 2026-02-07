@@ -1,7 +1,6 @@
 // src/sections/ContactUs.jsx
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
-import { toast } from "react-toastify";
 import {
   FaPhoneAlt,
   FaEnvelope,
@@ -10,7 +9,11 @@ import {
   FaFacebook,
   FaWhatsapp,
 } from "react-icons/fa";
+import Swal from "sweetalert2";
+import useAxiosSecure from "../Hooks/useAxios";
+
 const ContactUs = () => {
+  const axiosSecure = useAxiosSecure();
   const {
     register,
     handleSubmit,
@@ -18,9 +21,10 @@ const ContactUs = () => {
     formState: { errors },
   } = useForm();
 
-  const onSubmit = (data) => {
-    console.log("Contact Form:", data);
-    toast.success(
+  const onSubmit = async (data) => {
+    // console.log("Contact Form:", data);
+    await axiosSecure.post("/contact", data);
+    Swal.fire(
       "Thank you! We received your message. Our team will contact you within 24 hours.",
       {
         position: "top-right",
@@ -32,6 +36,7 @@ const ContactUs = () => {
 
   return (
     <section className="rounded py-20 bg-gradient-to-r from-yellow-50 to-amber-100">
+      <title>Harir Shad | Contact</title>
       <div className="w-11/12 mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
@@ -90,6 +95,19 @@ const ContactUs = () => {
                   </p>
                 )}
               </div>
+
+              <input
+                type="number"
+                placeholder="Your Contact Number"
+                {...register("number", {
+                  required: "Number is required",
+                  pattern: {
+                    value: /^[0-9]{11}$/,
+                    message: "Number must be 11 digits",
+                  },
+                })}
+                className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all outline-none"
+              />
 
               <div>
                 <textarea

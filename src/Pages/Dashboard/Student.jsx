@@ -53,7 +53,7 @@ const Student = () => {
   const handleApprove = async (id) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You want to approve this tuition!",
+      text: "You want to approve this product!",
       icon: "question",
       showCancelButton: true,
       confirmButtonColor: "#16a34a",
@@ -69,7 +69,7 @@ const Student = () => {
             refetch();
             Swal.fire(
               "Approved!",
-              "This tuition has been approved.",
+              "This product has been approved.",
               "success",
             );
           }
@@ -84,7 +84,7 @@ const Student = () => {
   const handleReject = async (id) => {
     Swal.fire({
       title: "Are you sure?",
-      text: "You want to reject this tuition!",
+      text: "You want to reject this product!",
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#dc2626", // red
@@ -100,7 +100,7 @@ const Student = () => {
             refetch();
             Swal.fire(
               "Rejected!",
-              "This tuition has been rejected.",
+              "This product has been rejected.",
               "success",
             );
           }
@@ -120,8 +120,9 @@ const Student = () => {
 
   return (
     <div className="p-8 text-gray-400">
-      <h1 className="text-3xl font-bold mb-6">
-        All Products ({tuitions.length})
+      <title>Harir Shad | Product</title>
+      <h1 className="text-3xl text-center font-bold mb-6">
+        All Products (<span className="text-amber-500">{tuitions.length}</span>)
       </h1>
       {tuitions.length === 0 ? (
         <p className="text-center text-gray-500">No products found</p>

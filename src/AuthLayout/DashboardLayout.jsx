@@ -1,7 +1,7 @@
 import React from "react";
 import { Link, Outlet, useNavigate } from "react-router";
 import { CiLogout } from "react-icons/ci";
-import { FaPlusSquare, FaShoppingBag } from "react-icons/fa";
+import { FaComment, FaPlusSquare, FaShoppingBag } from "react-icons/fa";
 import { MdAdminPanelSettings } from "react-icons/md";
 import { FaHome } from "react-icons/fa";
 import { FaShoppingCart } from "react-icons/fa";
@@ -119,6 +119,19 @@ const DashboardLayout = () => {
                     </span>
                   </Link>
                 </li>
+                {/* customer contact */}
+                <li>
+                  <Link
+                    to="/dashboard/customer-contact"
+                    className="btn bg-amber-400 shadow-amber-200 flex items-center justify-start mb-1 is-drawer-close:tooltip is-drawer-close:tooltip-right"
+                    data-tip="Customer Contact"
+                  >
+                    <FaComment />
+                    <span className="is-drawer-close:hidden">
+                      Customer Contact
+                    </span>
+                  </Link>
+                </li>
                 {/* products */}
                 <li>
                   <Link
@@ -157,7 +170,7 @@ const DashboardLayout = () => {
             </li> */}
           </ul>
           {/* user profile */}
-          <div className="w-full">
+          <div className="w-full p-2">
             <li>
               <Link
                 to="/dashboard/profile"

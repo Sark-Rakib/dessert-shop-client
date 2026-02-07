@@ -55,6 +55,7 @@ const CustomerOrder = () => {
 
   return (
     <div className="max-w-6xl mx-auto px-4">
+      <title>Harir Shad | Customer Order</title>
       <h1 className="font-bold text-xl text-center mb-5 py-5">
         Customer Orders :{" "}
         <span className="text-amber-500">{orders.length}</span>

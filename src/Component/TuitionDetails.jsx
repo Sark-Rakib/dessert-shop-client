@@ -105,6 +105,7 @@ const TuitionDetails = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
+      <title>Harir Shad | Details</title>
       <Navbar />
 
       <div className="w-11/12 mx-auto py-10">
@@ -145,9 +146,7 @@ const TuitionDetails = () => {
                   </span>
                 </>
               ) : (
-                <span className="text-gray-900 font-bold text-2xl">
-                  ৳{tuition.price}
-                </span>
+                <span className="font-bold text-2xl">৳{tuition.price}</span>
               )}
             </div>
 

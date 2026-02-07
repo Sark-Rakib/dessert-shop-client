@@ -45,6 +45,7 @@ const MyOrders = () => {
         Swal.fire(error, "Failed to cancel order.", "error");
       }
     }
+    refetch();
   };
 
   if (isLoading) {
@@ -54,15 +55,16 @@ const MyOrders = () => {
   }
 
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold text-center mb-6">
+    <div className="p-6 ">
+      <title>Harir Shad | My Order</title>
+      <h1 className="text-2xl font-bold  text-center mb-6">
         My Orders (<span className="text-amber-500">{orders.length}</span>)
       </h1>
 
       {orders.length === 0 ? (
         <p className="text-center text-gray-500">You have no orders yet.</p>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 text-black">
           {orders.map((order) => (
             <div
               key={order._id}

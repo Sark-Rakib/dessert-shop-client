@@ -113,6 +113,7 @@ const AddTuitionForm = () => {
 
   return (
     <div className="max-w-4xl mx-auto p-6 lg:p-10">
+      <title>Harir Shad | Add Product</title>
       <div className="text-center mb-10">
         <h1 className="text-4xl font-bold ">
           Post a New <span className="text-amber-600">Products</span>

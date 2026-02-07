@@ -5,6 +5,7 @@ import ownerImg from "../assets/ownerofharirshad.jpg";
 const About = () => {
   return (
     <section className="bg-amber-50 py-20">
+      <title>Harir Shad | About</title>
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         {/* Left Column: Text + Owner */}
         <motion.div

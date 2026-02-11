@@ -93,7 +93,7 @@ const Mata = () => {
                   </div>
 
                   {/* Price */}
-                  <div className="flex items-center justify-between gap-4 mt-1">
+                  <div className="flex items-center justify-between mt-1">
                     {item.discountPrice ? (
                       <>
                         <span className="text-black text-sm">

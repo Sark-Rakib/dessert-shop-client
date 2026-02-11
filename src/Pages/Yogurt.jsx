@@ -87,13 +87,13 @@ const Yogurt = () => {
                     {item.name}
                   </h3>
 
-                  <div className="flex justify-between text-sm mt-1">
+                  <div className="flex flex-wrap justify-between text-sm mt-1">
                     <span className="text-black">Category :</span>
                     <span className="text-black">{item.category}</span>
                   </div>
 
                   {/* Price */}
-                  <div className="flex items-center justify-between gap-4 mt-1">
+                  <div className="flex flex-wrap items-center justify-between gap-4 mt-1">
                     {item.discountPrice ? (
                       <>
                         <span className="text-black text-sm">

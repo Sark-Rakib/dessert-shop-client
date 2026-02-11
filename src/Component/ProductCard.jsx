@@ -53,12 +53,12 @@ const ProductCard = ({ tuition }) => {
           <h2 className="text-sm md:text-base font-bold text-gray-800">
             {name}
           </h2>
-          <div className="flex justify-between text-sm">
+          <div className="flex flex-wrap justify-between text-sm">
             <h1 className="text-black">Category :</h1>
             <h2 className=" text-gray-800">{category}</h2>
           </div>
           {/* price */}
-          <div className="flex items-center justify-between gap-4 mt-1">
+          <div className="flex flex-wrap items-center justify-between gap-4 mt-1">
             {discountPrice ? (
               <>
                 <span className="text-amber-600 text-sm">

@@ -87,7 +87,7 @@ const Mata = () => {
                     {item.name}
                   </h3>
 
-                  <div className="flex justify-between text-sm mt-1">
+                  <div className="flex flex-wrap justify-between text-sm mt-1">
                     <span className="text-black">Category :</span>
                     <span className="text-black">{item.category}</span>
                   </div>

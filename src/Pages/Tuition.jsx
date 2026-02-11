@@ -84,8 +84,8 @@ const Tuitions = () => {
 
       {/* Results */}
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-6 gap-6 md:gap-8">
-          {Array(6)
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          {Array(8)
             .fill(0)
             .map((_, i) => (
               <SkeletonLoader key={i} />

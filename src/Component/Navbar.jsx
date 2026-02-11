@@ -79,7 +79,7 @@ const Navbar = () => {
               to="/mata"
               className="block py-2 px-4 hover:bg-amber-300 rounded"
             >
-              Mata
+              MaTha
             </NavLink>
           </ul>
         )}
@@ -181,7 +181,7 @@ const Navbar = () => {
           <NavLink to="/doi">Yogurt</NavLink>
           <NavLink to="/rashmalai">Rasmalai</NavLink>
           <NavLink to="/khirsha">Khirsha</NavLink>
-          <NavLink to="/mata">Mata</NavLink>
+          <NavLink to="/mata">MaTha</NavLink>
         </ul>
       </div>
 

@@ -168,13 +168,18 @@ const AddTuitionForm = () => {
               className="w-full px-5 py-4 rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100"
             >
               <option value="">Select Category</option>
-              {["Sweets", "Doi", "Rasmalai", "Khirsha", "Mata", "Other..."].map(
-                (c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ),
-              )}
+              {[
+                "Sweets",
+                "Doi",
+                "Rasmalai",
+                "Khirsha",
+                "MaTha",
+                "Other...",
+              ].map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
             </select>
             {errors.category && (
               <p className="text-red-500 text-sm mt-1">

@@ -131,7 +131,9 @@ const TuitionDetails = () => {
           {/* Product Info */}
           <div className="flex-1 flex flex-col gap-4">
             <h1 className="text-3xl md:text-4xl font-bold">{tuition.name}</h1>
-            <h1 className="text-xl font-semibold">{tuition.ability}</h1>
+            <h1 className="font-semibold bg-amber-400 rounded-full w-max px-3">
+              {tuition.ability}
+            </h1>
             <p className="text-lg">{tuition.description}</p>
 
             {/* Price */}

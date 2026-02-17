@@ -32,7 +32,7 @@ const DashboardLayout = () => {
           <label
             htmlFor="my-drawer-4"
             aria-label="open sidebar"
-            className="btn btn-square btn-ghost"
+            className="btn btn-square btn-ghost hover:bg-amber-600 border-none"
           >
             {/* Sidebar toggle icon */}
             <svg

@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router";
 import "./Navbar.css";
 import userAuth from "../Hooks/useAuth";
 import { FaChevronDown } from "react-icons/fa";
+import { CiLogin, CiUser } from "react-icons/ci";
 
 const Navbar = () => {
   const { user } = userAuth();
@@ -109,7 +110,10 @@ const Navbar = () => {
       <div className="navbar-start">
         {/* Mobile Hamburger */}
         <div className="lg:hidden">
-          <button onClick={() => setOpen(true)} className="btn btn-ghost">
+          <button
+            onClick={() => setOpen(true)}
+            className="btn btn-ghost border-none hover:bg-amber-600"
+          >
             <svg
               xmlns="http://www.w3.org/2000/svg"
               className="h-6 w-6"
@@ -152,7 +156,7 @@ const Navbar = () => {
               <h2 className="text-xl font-bold">Menu</h2>
               <button
                 onClick={() => setOpen(false)}
-                className="btn btn-sm btn-ghost"
+                className="btn btn-sm btn-ghost hover:bg-amber-600 border-none"
               >
                 ✕
               </button>
@@ -169,7 +173,7 @@ const Navbar = () => {
         </div>
 
         {/* <img className="h-12 ml-3" alt="E-Tuition BD Logo" src={Logo} /> */}
-        <h1 className="font-bold text-xl">HARIR SHAD</h1>
+        <h1 className="font-bold ml-2 md:text-xl">HARIR SHAD</h1>
       </div>
 
       {/* Desktop Menu  */}
@@ -229,17 +233,17 @@ const Navbar = () => {
         {/* Dashboard / Login */}
         {user ? (
           <Link
-            className="btn bg-amber-400 border-amber-200 text-white shadow-none ml-2"
+            className="text-xl text-white shadow-none ml-2 hover:bg-amber-600 rounded p-1"
             to="/dashboard"
           >
-            Dashboard
+            <CiUser />
           </Link>
         ) : (
           <Link
             to="/login"
-            className="btn bg-amber-400 border-amber-200 text-white shadow-none"
+            className="text-xl  text-white shadow-none ml-2 mb-1 hover:bg-amber-600 rounded p-1"
           >
-            Login
+            <CiLogin />
           </Link>
         )}
       </div>

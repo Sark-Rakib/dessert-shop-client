@@ -48,10 +48,10 @@ const Mata = () => {
         {/* Title */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-black">
-            All <span className="text-amber-600">Mata</span>
+            All <span className="text-amber-600">MaTta</span>
           </h2>
           <p className="text-gray-600 mt-2">
-            Traditional & delicious mata items
+            Traditional & delicious maTha items
           </p>
         </div>
 

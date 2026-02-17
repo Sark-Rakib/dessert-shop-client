@@ -35,9 +35,9 @@ const ContactUs = () => {
   };
 
   return (
-    <section className="rounded py-20 bg-gradient-to-r from-yellow-50 to-amber-100">
+    <section className="rounded py-20 bg-linear-to-r from-yellow-50 to-amber-100">
       <title>Harir Shad | Contact</title>
-      <div className="w-11/12 mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-11/12 mx-auto px-1 sm:px-6 lg:px-8">
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -55,7 +55,7 @@ const ContactUs = () => {
         <div className="grid lg:grid-cols-2 gap-12 items-start">
           {/* Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             className="bg-white rounded-3xl shadow-xl p-8 lg:p-10 border border-indigo-100"
@@ -70,7 +70,7 @@ const ContactUs = () => {
                   type="text"
                   placeholder="Your Full Name"
                   {...register("name", { required: "Name is required" })}
-                  className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all outline-none"
+                  className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100 transition-all outline-none"
                 />
                 {errors.name && (
                   <p className="text-red-500 text-sm mt-1">
@@ -87,7 +87,7 @@ const ContactUs = () => {
                     required: "Email is required",
                     pattern: { value: /^\S+@\S+$/i, message: "Invalid email" },
                   })}
-                  className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all outline-none"
+                  className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100 transition-all outline-none"
                 />
                 {errors.email && (
                   <p className="text-red-500 text-sm mt-1">
@@ -106,7 +106,7 @@ const ContactUs = () => {
                     message: "Number must be 11 digits",
                   },
                 })}
-                className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all outline-none"
+                className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100 transition-all outline-none"
               />
 
               <div>
@@ -114,7 +114,7 @@ const ContactUs = () => {
                   rows="5"
                   placeholder="Write your message here..."
                   {...register("message", { required: "Message is required" })}
-                  className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-100 transition-all outline-none resize-none"
+                  className="w-full px-5 py-4 text-black rounded-xl border border-gray-300 focus:border-amber-600 focus:ring-4 focus:ring-amber-100 transition-all outline-none resize-none"
                 />
                 {errors.message && (
                   <p className="text-red-500 text-sm mt-1">
@@ -125,7 +125,7 @@ const ContactUs = () => {
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-yellow-300 to-amber-600 text-white font-bold py-2 rounded-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
+                className="w-full bg-linear-to-r from-yellow-600 to-amber-400 text-white font-bold py-2 rounded-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
               >
                 Send Message
               </button>
@@ -134,7 +134,7 @@ const ContactUs = () => {
 
           {/* Contact Info & Map */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
+            initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             className="space-y-8"

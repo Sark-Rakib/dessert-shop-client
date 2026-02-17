@@ -31,7 +31,7 @@ const OrderCard = ({ order, onDelete }) => {
   };
 
   return (
-    <div className="border-3 border-amber-200 rounded p-4 m-2">
+    <div className="border border-amber-400 rounded-xl p-4 m-2">
       <img
         src={order.productImage}
         alt={order.productName}

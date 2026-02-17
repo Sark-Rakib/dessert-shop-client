@@ -47,26 +47,28 @@ const DashboardHome = () => {
     <div className="p-6 space-y-8">
       {/* Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-        <div className="stats shadow bg-base-100 rounded-xl">
+        <div className="stats shadow bg-linear-to-r from-yellow-50 to-amber-100 rounded-xl ">
           <div className="stat">
             <div className="stat-figure text-amber-500">
-              <FaShoppingCart className="text-3xl opacity-70" />
+              <FaShoppingCart className="text-3xl opacity-30" />
             </div>
-            <div className="stat-title font-semibold text-xl">
+            <div className="stat-title font-semibold text-xl text-black">
               Total Products
             </div>
-            <div className="stat-value text-amber-200">
+            <div className="stat-value text-amber-400">
               {stats.totalProducts}
             </div>
           </div>
         </div>
 
-        <div className="stats shadow bg-base-100 rounded-xl">
+        <div className="stats shadow bg-linear-to-r from-green-50 to-emerald-50 rounded-xl">
           <div className="stat">
             <div className="stat-figure text-green-200">
-              <FaUsers className="text-3xl opacity-70" />
+              <FaUsers className="text-3xl opacity-90" />
             </div>
-            <div className="stat-title text-xl font-semibold">Active Users</div>
+            <div className="stat-title text-xl font-semibold text-black">
+              Active Users
+            </div>
             <div className="stat-value text-green-500">{user.totalUsers}</div>
           </div>
         </div>
@@ -78,7 +80,7 @@ const DashboardHome = () => {
         available and how many active users are currently using the platform.
       </div> */}
 
-      <div className="text-center text-gray-700 mt-12 px-6 max-w-4xl mx-auto bg-gray-50 p-8 rounded-2xl shadow-lg">
+      <div className="text-center text-gray-700 mt-12 px-6 max-w-4xl mx-auto bg-linear-to-r from-yellow-50 to-amber-100  p-8 rounded-2xl shadow-lg">
         <h2 className="text-3xl md:text-5xl font-extrabold mb-6 text-amber-600">
           Welcome to Your Dashboard!
         </h2>

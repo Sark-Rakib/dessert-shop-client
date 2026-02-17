@@ -2,6 +2,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import useAxiosSecure from "../../Hooks/useAxios";
 import OrderCard from "../../Component/OrderCard";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading";
 
 const CustomerOrder = () => {
   const axiosSecure = useAxiosSecure();
@@ -50,7 +51,11 @@ const CustomerOrder = () => {
   };
 
   if (isLoading) {
-    return <p className="text-center py-10">Loading...</p>;
+    return (
+      <p className="text-center py-10">
+        <Loading></Loading>
+      </p>
+    );
   }
 
   return (

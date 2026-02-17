@@ -4,7 +4,7 @@ import heroImg from "../assets/hairr-shad.png";
 
 const HeroSection = () => {
   return (
-    <section className="bg-gradient-to-r from-yellow-50 to-amber-100 min-h-[90vh] flex items-center">
+    <section className="bg-linear-to-r from-yellow-50 to-amber-100 min-h-[90vh] flex items-center">
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         {/* Text Content */}
         <motion.div

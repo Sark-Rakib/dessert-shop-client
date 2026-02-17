@@ -1,26 +1,17 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Link, NavLink } from "react-router";
 import "./Navbar.css";
 import userAuth from "../Hooks/useAuth";
 import { FaChevronDown } from "react-icons/fa";
 import { CiLogin, CiUser } from "react-icons/ci";
 
-const Navbar = () => {
+const Navbar = ({ theme, setTheme }) => {
   const { user } = userAuth();
   const [open, setOpen] = useState(false);
   const [categoryOpen, setCategoryOpen] = useState(false);
-  const [theme, setTheme] = useState(localStorage.getItem("theme") || "light");
-  useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem("theme", theme);
-  }, [theme]);
 
   const handleThemeToggle = (e) => {
-    if (e.target.checked) {
-      setTheme("dark");
-    } else {
-      setTheme("light");
-    }
+    setTheme(e.target.checked ? "dark" : "light");
   };
 
   const menuItems = (

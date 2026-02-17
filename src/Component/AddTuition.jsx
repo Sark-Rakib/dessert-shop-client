@@ -317,7 +317,7 @@ const AddTuitionForm = () => {
             className={`px-12 py-5 rounded-xl text-white font-bold text-lg transition-all transform hover:scale-105 ${
               isSubmitting
                 ? "bg-gray-400 cursor-not-allowed"
-                : "bg-gradient-to-r from-amber-600 to-yellow-400 hover:shadow-2xl"
+                : "bg-linear-to-r from-amber-600 to-yellow-400 hover:shadow-2xl"
             }`}
           >
             Post Product

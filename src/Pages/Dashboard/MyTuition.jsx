@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../Hooks/useAxios";
 import useAuth from "../../Hooks/useAuth";
 import Swal from "sweetalert2";
+import Loading from "../../Component/Loading";
 
 const MyOrders = () => {
   const { user } = useAuth();
@@ -50,7 +51,9 @@ const MyOrders = () => {
 
   if (isLoading) {
     return (
-      <div className="text-center py-20 font-semibold">Loading orders...</div>
+      <div className="text-center py-20 font-semibold">
+        <Loading></Loading>
+      </div>
     );
   }
 
@@ -68,7 +71,7 @@ const MyOrders = () => {
           {orders.map((order) => (
             <div
               key={order._id}
-              className="bg-white shadow-lg rounded-xl p-5 border"
+              className="bg-white shadow-lg rounded-xl p-5 border border-amber-400"
             >
               <img
                 src={order.productImage}

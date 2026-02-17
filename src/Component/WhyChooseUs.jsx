@@ -22,8 +22,8 @@ const WhyChooseUs = () => {
   ];
 
   return (
-    <section className=" py-16 bg-gradient-to-r from-yellow-100 to-amber-50">
-      <div className="w-11/12 mx-auto container mx-auto px-4 text-center text-black">
+    <section className=" py-16 bg-linear-to-r from-yellow-100 to-amber-50">
+      <div className="w-11/12  container mx-auto px-4 text-center text-black">
         <h2 className="text-3xl font-bold mb-10">
           Why <span className="text-amber-600">Choose Us</span>
         </h2>

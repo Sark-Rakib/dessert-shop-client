@@ -33,7 +33,7 @@ const CustomerContact = () => {
         {contact.map((data, index) => (
           <div
             key={data._id}
-            className="bg-pink-50 p-5 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300"
+            className="bg-pink-50 p-5 rounded-xl border border-amber-400 shadow-md hover:shadow-lg transition-shadow duration-300"
           >
             {/* Serial Number */}
             <span className="text-amber-400 font-bold mr-2">{index + 1}.</span>

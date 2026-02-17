@@ -3,8 +3,6 @@ import { Link, useParams } from "react-router";
 import useAxiosSecure from "../Hooks/useAxios";
 import Loading from "./Loading";
 import { IoMdArrowRoundBack } from "react-icons/io";
-import Footer from "./Footer";
-import Navbar from "./Navbar";
 import CustomerReview from "./CustomerReview";
 import Swal from "sweetalert2";
 import useAuth from "../Hooks/useAuth";
@@ -106,8 +104,6 @@ const TuitionDetails = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <title>Harir Shad | Details</title>
-      <Navbar />
-
       <div className="w-11/12 mx-auto py-10">
         {/* Back Button */}
         <Link
@@ -302,7 +298,6 @@ const TuitionDetails = () => {
 
       <hr className="text-amber-500" />
       <CustomerReview />
-      <Footer />
     </div>
   );
 };

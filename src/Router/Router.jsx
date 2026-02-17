@@ -46,6 +46,11 @@ export const router = createBrowserRouter([
         element: <Tuition></Tuition>,
       },
       {
+        path: "/tuition-details/:id",
+        element: <TuitionDetails></TuitionDetails>,
+      },
+
+      {
         path: "/about",
         Component: About,
       },
@@ -165,11 +170,6 @@ export const router = createBrowserRouter([
       },
     ],
   },
-  {
-    path: "/tuition-details/:id",
-    element: <TuitionDetails></TuitionDetails>,
-  },
-
   {
     path: "*",
     Component: Error,

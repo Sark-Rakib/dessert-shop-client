@@ -29,7 +29,9 @@ const Login = () => {
   return (
     <div className="space-y-2 text-black">
       <h1 className="font-bold text-4xl">Welcome Back</h1>
-      <p>Login with HARIR SHAD</p>
+      <p>
+        Login with <span className="text-amber-600">HARIR SHAD</span>
+      </p>
       <form onSubmit={handleSubmit(handleLogin)}>
         <fieldset className="fieldset">
           <label className="label">Email</label>
@@ -38,7 +40,7 @@ const Login = () => {
             {...register("email", {
               required: true,
             })}
-            className="input w-full"
+            className="input w-full bg-amber-100"
             placeholder="Email"
           />
 
@@ -52,7 +54,7 @@ const Login = () => {
           <input
             type="password"
             {...register("password", { required: true, minLength: 6 })}
-            className="input w-full"
+            className="input w-full bg-amber-100"
             placeholder="Password"
           />
 
@@ -65,7 +67,9 @@ const Login = () => {
           <div>
             <a className="link link-hover">Forgot password?</a>
           </div>
-          <button className="btn w-full bg-[#CAEB66] mt-4">Login</button>
+          <button className="btn w-full bg-amber-600 border-none mt-4">
+            Login
+          </button>
         </fieldset>
         <p className="text-center">Or</p>
       </form>

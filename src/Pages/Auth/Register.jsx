@@ -75,7 +75,9 @@ const Register = () => {
   return (
     <div className="space-y-2 text-black">
       <h1 className="font-bold text-4xl">Create an Account</h1>
-      <p>Register with HARIR SHAD</p>
+      <p>
+        Register with <span className="text-amber-600">HARIR SHAD</span>
+      </p>
       <form onSubmit={handleSubmit(handleRegister)}>
         <fieldset className="fieldset">
           {/* name */}
@@ -83,7 +85,7 @@ const Register = () => {
           <input
             type="text"
             {...register("name", { required: true })}
-            className="input w-full"
+            className="input w-full bg-amber-100"
             placeholder="Your Name"
           />
           {errors.name?.type === "required" && (
@@ -94,7 +96,7 @@ const Register = () => {
           <input
             type="file"
             {...register("photo", { required: true })}
-            className="file-input w-full"
+            className="file-input w-full bg-amber-100"
             placeholder="Your Photo"
           />
           {errors.photo?.type === "required" && (
@@ -105,7 +107,7 @@ const Register = () => {
           <input
             type="email"
             {...register("email", { required: true })}
-            className="input w-full"
+            className="input w-full bg-amber-100"
             placeholder="Email"
           />
           {errors.email?.type === "required" && (
@@ -121,7 +123,7 @@ const Register = () => {
               pattern:
                 /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,}$/,
             })}
-            className="input w-full"
+            className="input w-full bg-amber-100"
             placeholder="Password"
           />
           {errors.password?.type === "required" && (
@@ -141,7 +143,9 @@ const Register = () => {
           <div>
             <a className="link link-hover">Forgot password?</a>
           </div>
-          <button className="btn bg-[#CAEB66] mt-4">Register</button>
+          <button className="btn bg-amber-600 border-none mt-4">
+            Register
+          </button>
         </fieldset>
         <p className="text-center">Or</p>
       </form>

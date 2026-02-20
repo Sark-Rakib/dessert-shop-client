@@ -150,7 +150,7 @@ const Tuitions = () => {
           <div className="text-center mt-6 text-gray-600">
             Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1}–
             {Math.min(currentPage * ITEMS_PER_PAGE, totalTuitions)} of{" "}
-            {totalTuitions} tuitions
+            {totalTuitions} products
           </div>
         </>
       )}
